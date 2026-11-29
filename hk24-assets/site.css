@@ -79,7 +79,8 @@
     .header-app { justify-self: end; display: inline-grid; place-items: center; width: 106px; height: 40px; border-radius: 100px; background: var(--accent); color: white; font-weight: 600; }
     .mobile-nav { display: none; }
     .header-band { background: #ecf8f2; }
-    .hero { background: linear-gradient(#ecf8f2 70%, #fff); }
+    :root { --hero-gradient: linear-gradient(#ecf8f2 70%, #fff); }
+    .hero { background: var(--payments-hero-gradient, var(--hero-gradient)); }
     main { display: grid; row-gap: var(--section-gap); padding-bottom: var(--section-gap); }
     main > .shell { width: 100%; }
     .hero-inner { padding: 76px var(--edge) 0; text-align: center; }
@@ -119,9 +120,8 @@
     .wallet-copy h2 { max-width: 359px; margin-left: auto; }
     .wallet-copy p { max-width: 436px; margin: 12px 0 20px auto; font-size: 15px; }
     .wallet-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px 12px; margin: 20px 0 0; padding: 0; list-style: none; }
-    .wallet-grid li { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 82px; padding: 8px 2px; border: 1px solid #e1e1e1; border-radius: 10px; background: #fff; font-size: clamp(10px, 1vw, 14.4px); font-weight: 700; text-align: center; }
+    .wallet-grid li { display: grid; justify-items: center; align-content: center; min-width: 0; min-height: 82px; padding: 8px 2px; border: 1px solid #e1e1e1; border-radius: 10px; background: #fff; }
     .wallet-grid li img { display: block; max-width: 100%; height: auto; }
-    .wallet-grid li.wallet-brand { gap: 0; }
     .wallet-media { display: block; width: min(100%, 588px); height: auto; align-self: center; }
     .qr { padding-inline: max(var(--edge), min(8.89vw, 128px)); text-align: center; }
     .qr h2 { max-width: 605px; margin-inline: auto; }
@@ -161,7 +161,7 @@
     .callout .shell { min-height: 216px; padding: 38px clamp(22px, 5.76vw, 83px) 38px clamp(22px, 6.25vw, 90px); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
     .callout h2 { font-size: clamp(30px, 2.38vw, 34px); letter-spacing: 0; }
     .callout h2 span { color: var(--footer-bright); }
-    .callout p { max-width: 465px; margin-top: 6px; color: var(--footer-text); }
+    .callout p { max-width: 465px; margin-top: 12px; color: var(--footer-text); font-size: 16px; line-height: 1.3; }
     .footer-button {
       flex-shrink: 0;
       min-height: 56px;
@@ -201,7 +201,7 @@
       .header { padding-inline: 36px 60px; grid-template-columns: 1fr auto 1fr; }
       .header-app { margin-right: 0; }
       main { row-gap: 0; padding-bottom: 0; }
-      .hero { background: linear-gradient(#ecf8f2 673px, #fff 1001px); }
+      .hero { --payments-hero-gradient: linear-gradient(#ecf8f2 673px, #fff 1001px); }
       .hero-inner { min-height: 1145px; }
       .hero-media { transform: translateX(43px); }
       /* Match the Figma title width with the embedded Black face. */
@@ -249,7 +249,7 @@
       .wallet-media { grid-row: 2; }
       .compliance { min-height: 400px; padding-block: 50px; background-position: 55% center; }
       .wallet-layout { padding-inline: var(--edge); }
-      .wallet-grid li { min-height: 60px; font-size: clamp(10px, 2.7vw, 14px); }
+      .wallet-grid li { min-height: 60px; }
       .qr p { margin-top: 22px; }
       .qr-media { margin-top: 32px; }
       .press { gap: 10px; }
